@@ -30,3 +30,15 @@ CUDA_VISIBLE_DEVICES=0 python reproduction/train.py --root /data/MSRS/prepared -
 ```
 
 两版的 MSRS 361 对逐图指标与均值在各自的 results 目录。离散版在七列中超过外部参照四列；全部精度见[逐项对照](discrete_source/results/endpoint_comparison.json)。[历史 MIX 配方和复现记录](reproduction/REPRODUCTION.md)另列。
+
+## 七指标评测
+
+先用 infer.py 保存融合图，再从仓库根目录运行 evaluate.py。两版共用 EN、SD、MI、SCD、VIF、Qabf 和 FMI_pixel 的归档实现。脚本将磁盘上的图像转为 8 位灰度；浮点指标使用 float64。FMI_pixel 采用原始像素特征和 3×3 窗口，七项均值均按图像等权计算。
+
+```bash
+OMP_NUM_THREADS=2 OPENBLAS_NUM_THREADS=2 python evaluate.py --msrs \
+  --vis /data/MSRS/test/vi --ir /data/MSRS/test/ir \
+  --fused fused/discrete --out scores/discrete --workers 4
+```
+
+评测复现版时，将 fused/discrete 和 scores/discrete 换为 fused/reproduction 和 scores/reproduction。输出 per_image.csv 和 means.json。--msrs 会严格核对 361 张测试图的文件名和顺序，并支持归档的 fusion_0.png 至 fusion_360.png。评测其他已配准目录时，去掉 --msrs，三个目录使用完全相同的 PNG 文件名。
