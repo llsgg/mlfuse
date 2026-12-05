@@ -1,0 +1,78 @@
+{
+  "completed_epochs": 101,
+  "n_test": 361,
+  "recipe": {
+    "seed": 3,
+    "epoch": 101,
+    "batch_size": 16,
+    "lr": 0.0001,
+    "optimizer": "ADAM",
+    "momentum": 0.9,
+    "wd": 5e-05,
+    "spectral": false,
+    "readout": "discrete_source_band",
+    "without_egl_ssd": true,
+    "root": "/data2/zhangheyao/BBB/results/msrs_cmk_f_no_egl_ssd/trained_msrs/data",
+    "n_examples": 1083
+  },
+  "checkpoint_sha256": "9970a6685c66fdf5ecc882cdcd5177d1000cdb0a96076002b39c7d16f0f582d4",
+  "metrics": {
+    "EN": {
+      "endpoint": 6.757623514541681,
+      "baseline": 6.321102219967648,
+      "reference_method": "TIMFusion",
+      "archived_reference": 6.9878,
+      "difference": -0.23017648545831904,
+      "comparison": "below"
+    },
+    "SD": {
+      "endpoint": 45.58601358335081,
+      "baseline": 37.9760151233505,
+      "reference_method": "UP-Fusion",
+      "archived_reference": 43.7221,
+      "difference": 1.863913583350815,
+      "comparison": "above"
+    },
+    "MI": {
+      "endpoint": 5.136672504666894,
+      "baseline": 2.9531783383697032,
+      "reference_method": "SpikeVFuse",
+      "archived_reference": 5.0738,
+      "difference": 0.06287250466689365,
+      "comparison": "above"
+    },
+    "SCD": {
+      "endpoint": 1.7844742061576662,
+      "baseline": 1.5658593493095774,
+      "reference_method": "MaeFuse",
+      "archived_reference": 1.7114,
+      "difference": 0.07307420615766613,
+      "comparison": "above"
+    },
+    "VIF": {
+      "endpoint": 1.0387034392704622,
+      "baseline": 0.7513965376600811,
+      "reference_method": "SpikeVFuse",
+      "archived_reference": 1.0758,
+      "difference": -0.03709656072953793,
+      "comparison": "below"
+    },
+    "Qabf": {
+      "endpoint": 0.7087167270189128,
+      "baseline": 0.5316500969266308,
+      "reference_method": "SpikeVFuse",
+      "archived_reference": 0.7186,
+      "difference": -0.009883272981087265,
+      "comparison": "below"
+    },
+    "FMI_pixel": {
+      "endpoint": 0.5132791807216149,
+      "baseline": 0.4023816779374505,
+      "reference_method": "SpikeVFuse",
+      "archived_reference": 0.5126991718873535,
+      "difference": 0.0005800088342614584,
+      "comparison": "above"
+    }
+  },
+  "external_wins": 4
+}
